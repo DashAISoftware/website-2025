@@ -1,0 +1,98 @@
+import { Button } from "@/components/ui/button"
+import { Card, CardContent } from "@/components/ui/card"
+import { Download, Terminal, Package } from "lucide-react"
+
+const downloads = [
+  {
+    icon: Terminal,
+    platform: "macOS",
+    version: "v1.2.0",
+    size: "85 MB",
+    format: ".dmg",
+    link: "#",
+  },
+  {
+    icon: Package,
+    platform: "Windows",
+    version: "v1.2.0",
+    size: "92 MB",
+    format: ".exe",
+    link: "#",
+  },
+  // {
+  //   icon: Terminal,
+  //   platform: "Linux",
+  //   version: "v1.2.0",
+  //   size: "78 MB",
+  //   format: ".AppImage",
+  //   link: "#",
+  // },
+  // {
+  //   icon: Package,
+  //   platform: "Docker",
+  //   version: "latest",
+  //   size: "~300 MB",
+  //   format: "container",
+  //   link: "#",
+  // },
+]
+
+export function DownloadSection() {
+  return (
+    <section id="download" className="py-24 px-4 bg-secondary/30">
+      <div className="container mx-auto">
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-balance">Download DashAI</h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            Available for all major platforms. Get started in minutes with our easy installation process.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12 max-w-5xl mx-auto">
+          {downloads.map((download, index) => {
+            const Icon = download.icon
+            return (
+              <Card
+                key={index}
+                className="bg-card border-border hover:border-primary/50 transition-all duration-300 group cursor-pointer"
+              >
+                <CardContent className="p-6">
+                  <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
+                    <Icon className="h-6 w-6 text-primary" />
+                  </div>
+                  <h3 className="text-xl font-semibold mb-2">{download.platform}</h3>
+                  <div className="space-y-1 mb-4">
+                    <p className="text-sm text-muted-foreground">
+                      {download.version} • {download.size}
+                    </p>
+                    <p className="text-xs text-muted-foreground font-mono">{download.format}</p>
+                  </div>
+                  <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground" size="sm">
+                    <Download className="mr-2 h-4 w-4" />
+                    Download
+                  </Button>
+                </CardContent>
+              </Card>
+            )
+          })}
+        </div>
+
+        <Card className="bg-card border-border">
+          <CardContent className="p-8">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+              <div>
+                <h3 className="text-xl font-semibold mb-2">Install via pip</h3>
+                <p className="text-muted-foreground text-sm">For developers who prefer command-line installation</p>
+              </div>
+              <div className="w-full md:w-auto">
+                <div className="bg-secondary/50 rounded-lg p-4 font-mono text-sm border border-border">
+                  <code className="text-primary">pip install dashai</code>
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </section>
+  )
+}

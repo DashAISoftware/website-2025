@@ -1,34 +1,37 @@
+"use client"
+
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { Github, BookOpen, Code2, Package } from "lucide-react"
+import { siteConfig } from "@/lib/config"
 
 const communityLinks = [
   {
     icon: Github,
     title: "GitHub",
     description: "Explore the source code",
-    link: "#",
+    link: siteConfig.github.url,
     stats: "2.5k stars",
   },
   {
     icon: Package,
     title: "Plugin Hub",
     description: "Browse community plugins",
-    link: "#",
+    link: siteConfig.resources.pluginHub,
     stats: "100+ plugins",
   },
   {
     icon: BookOpen,
     title: "Plugin Docs",
     description: "Learn to build plugins",
-    link: "#",
+    link: siteConfig.docs.pluginDocs,
     stats: "Complete guides",
   },
   {
     icon: Code2,
     title: "Contribute",
     description: "Build plugins or improve the core",
-    link: "#",
+    link: siteConfig.github.contribute,
     stats: "Open to all",
   },
 ]
@@ -55,6 +58,7 @@ export function CommunitySection() {
               <Card
                 key={index}
                 className="bg-card border-border hover:border-primary/50 transition-all duration-300 cursor-pointer group"
+                onClick={() => window.open(item.link, "_blank", "noopener,noreferrer")}
               >
                 <CardContent className="p-6 text-center">
                   <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mx-auto mb-4 group-hover:bg-primary/20 transition-colors">
@@ -78,11 +82,24 @@ export function CommunitySection() {
               }
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-              <Button size="lg" className="bg-primary hover:bg-primary/90 text-primary-foreground px-8">
-                {"Plugin Documentation"}
+              <Button 
+                size="lg" 
+                className="bg-primary hover:bg-primary/90 text-primary-foreground px-8"
+                asChild
+              >
+                <a href={siteConfig.docs.pluginDocs} target="_blank" rel="noopener noreferrer">
+                  {"Plugin Documentation"}
+                </a>
               </Button>
-              <Button size="lg" variant="outline" className="border-foreground/20 bg-transparent">
-                {"Contribution Guide"}
+              <Button 
+                size="lg" 
+                variant="outline" 
+                className="border-foreground/20 bg-transparent"
+                asChild
+              >
+                <a href={siteConfig.github.contribute} target="_blank" rel="noopener noreferrer">
+                  {"Contribution Guide"}
+                </a>
               </Button>
             </div>
           </CardContent>

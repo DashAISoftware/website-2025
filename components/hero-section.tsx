@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { Github, BookOpen, Download } from "lucide-react"
 import Image from "next/image"
+import { siteConfig } from "@/lib/config"
 
 export function HeroSection() {
   return (
@@ -48,14 +49,24 @@ export function HeroSection() {
             <Button
               size="lg"
               variant="outline"
-              className="text-lg px-8 py-6 border-primary text-foreground hover:bg-primary/10 bg-transparent"
+              className="text-lg px-8 py-6 border-primary text-foreground hover:bg-primary/10 hover:text-foreground dark:hover:bg-primary/20 dark:hover:text-foreground bg-transparent"
+              asChild
             >
-              <Github className="mr-2 h-5 w-5" />
-              {"View on GitHub"}
+              <a href={siteConfig.github.url} target="_blank" rel="noopener noreferrer">
+                <Github className="mr-2 h-5 w-5" />
+                {"View on GitHub"}
+              </a>
             </Button>
-            <Button size="lg" variant="ghost" className="text-lg px-8 py-6 hover:bg-muted">
-              <BookOpen className="mr-2 h-5 w-5" />
-              {"Documentation"}
+            <Button 
+              size="lg" 
+              variant="ghost" 
+              className="text-lg px-8 py-6 hover:bg-muted"
+              asChild
+            >
+              <a href={siteConfig.docs.url} target="_blank" rel="noopener noreferrer">
+                <BookOpen className="mr-2 h-5 w-5" />
+                {"Documentation"}
+              </a>
             </Button>
           </div>
 

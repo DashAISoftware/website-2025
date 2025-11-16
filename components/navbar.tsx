@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Download, Github, Menu, X } from "lucide-react"
 import Image from "next/image"
 import { cn } from "@/lib/utils"
+import { siteConfig } from "@/lib/config"
 
 export function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
@@ -76,9 +77,16 @@ export function Navbar() {
 
           {/* Desktop CTA Buttons */}
           <div className="hidden md:flex items-center gap-3">
-            <Button variant="outline" size="sm" className="border-border bg-transparent">
-              <Github className="mr-2 h-4 w-4" />
-              GitHub
+            <Button 
+              variant="outline" 
+              size="sm" 
+              className="border-border bg-transparent"
+              asChild
+            >
+              <a href={siteConfig.github.url} target="_blank" rel="noopener noreferrer">
+                <Github className="mr-2 h-4 w-4" />
+                GitHub
+              </a>
             </Button>
             <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground">
               <Download className="mr-2 h-4 w-4" />
@@ -127,9 +135,16 @@ export function Navbar() {
                 Download
               </button>
               <div className="flex flex-col gap-2 pt-2">
-                <Button variant="outline" size="sm" className="border-border bg-transparent w-full justify-start">
-                  <Github className="mr-2 h-4 w-4" />
-                  GitHub
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="border-border bg-transparent w-full justify-start"
+                  asChild
+                >
+                  <a href={siteConfig.github.url} target="_blank" rel="noopener noreferrer">
+                    <Github className="mr-2 h-4 w-4" />
+                    GitHub
+                  </a>
                 </Button>
                 <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground w-full">
                   <Download className="mr-2 h-4 w-4" />

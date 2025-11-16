@@ -7,3 +7,6 @@ services:
     volumes:
       - ./app:/app/app
       - ./components:/app/components
+      - ./lib:/app/lib
+      - ./styles:/app/styles
+      - ./public:/app/public

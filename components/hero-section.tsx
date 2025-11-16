@@ -42,7 +42,7 @@ export function HeroSection() {
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4 mt-4">
-            <Button size="lg" className="text-lg px-8 py-6 bg-primary hover:bg-primary/90 text-primary-foreground">
+            <Button size="lg" className="text-lg px-8 py-6 bg-primary hover:bg-primary/80 hover:scale-102 hover:shadow-lg transition-all duration-100 text-primary-foreground cursor-pointer">
               <Download className="mr-2 h-5 w-5" />
               {"Download Now"}
             </Button>
@@ -59,8 +59,8 @@ export function HeroSection() {
             </Button>
             <Button 
               size="lg" 
-              variant="ghost" 
-              className="text-lg px-8 py-6 hover:bg-muted"
+              variant="outline"
+              className="text-lg px-8 py-6 border-primary text-foreground hover:bg-primary/10 hover:text-foreground dark:hover:bg-primary/20 dark:hover:text-foreground bg-transparent"
               asChild
             >
               <a href={siteConfig.docs.url} target="_blank" rel="noopener noreferrer">

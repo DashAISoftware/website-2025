@@ -13,9 +13,9 @@ export default function Home() {
       <Navbar />
       <HeroSection />
       <ModulesCarousel />
+      <DownloadSection />
       <FeaturesSection />
       {/*<ModulesSection />*/}
-      <DownloadSection />
       <CommunitySection />
       <Footer />
     </main>

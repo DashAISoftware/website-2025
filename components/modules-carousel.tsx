@@ -65,7 +65,7 @@ export function ModulesCarousel() {
   const currentModule = modules[currentIndex]
 
   return (
-    <section id="showcase" className="py-20 bg-black">
+    <section id="modules" className="py-20 bg-black">
       <div className="container mx-auto px-4">
         <div className="text-center mb-12">
           <h2 className="text-4xl font-bold mb-4 text-white">

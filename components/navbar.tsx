@@ -44,34 +44,28 @@ export function Navbar() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
             <button
-              onClick={() => scrollToSection("features")}
-              className="text-sm font-medium hover:text-primary transition-colors"
-            >
-              Features
-            </button>
-            <button
               onClick={() => scrollToSection("modules")}
-              className="text-sm font-medium hover:text-primary transition-colors"
+              className="text-sm font-medium hover:text-primary transition-colors cursor-pointer"
             >
               Modules
             </button>
             <button
-              onClick={() => scrollToSection("showcase")}
-              className="text-sm font-medium hover:text-primary transition-colors"
+              onClick={() => scrollToSection("download")}
+              className="text-sm font-medium hover:text-primary transition-colors cursor-pointer"
             >
-              Showcase
+              Download
+            </button>
+            <button
+              onClick={() => scrollToSection("features")}
+              className="text-sm font-medium hover:text-primary transition-colors cursor-pointer"
+            >
+              Features
             </button>
             <button
               onClick={() => scrollToSection("community")}
-              className="text-sm font-medium hover:text-primary transition-colors"
+              className="text-sm font-medium hover:text-primary transition-colors cursor-pointer"
             >
               Community
-            </button>
-            <button
-              onClick={() => scrollToSection("download")}
-              className="text-sm font-medium hover:text-primary transition-colors"
-            >
-              Download
             </button>
           </div>
 
@@ -80,7 +74,7 @@ export function Navbar() {
             <Button 
               variant="outline" 
               size="sm" 
-              className="border-border bg-transparent"
+              className="border-primary text-foreground hover:bg-primary/10 hover:text-foreground dark:hover:bg-primary/20 dark:hover:text-foreground bg-transparent"
               asChild
             >
               <a href={siteConfig.github.url} target="_blank" rel="noopener noreferrer">
@@ -88,7 +82,7 @@ export function Navbar() {
                 GitHub
               </a>
             </Button>
-            <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground">
+            <Button size="sm" className="bg-primary hover:bg-primary/80 hover:scale-102 hover:shadow-lg transition-all duration-100 text-primary-foreground cursor-pointer">
               <Download className="mr-2 h-4 w-4" />
               Download
             </Button>
@@ -105,40 +99,34 @@ export function Navbar() {
           <div className="md:hidden py-4 border-t border-border">
             <div className="flex flex-col gap-4">
               <button
-                onClick={() => scrollToSection("features")}
-                className="text-left text-sm font-medium hover:text-primary transition-colors"
-              >
-                Features
-              </button>
-              <button
                 onClick={() => scrollToSection("modules")}
-                className="text-left text-sm font-medium hover:text-primary transition-colors"
+                className="text-left text-sm font-medium hover:text-primary transition-colors cursor-pointer"
               >
                 Modules
               </button>
               <button
-                onClick={() => scrollToSection("showcase")}
-                className="text-left text-sm font-medium hover:text-primary transition-colors"
+                onClick={() => scrollToSection("download")}
+                className="text-left text-sm font-medium hover:text-primary transition-colors cursor-pointer"
               >
-                Showcase
+                Download
+              </button>
+              <button
+                onClick={() => scrollToSection("features")}
+                className="text-left text-sm font-medium hover:text-primary transition-colors cursor-pointer"
+              >
+                Features
               </button>
               <button
                 onClick={() => scrollToSection("community")}
-                className="text-left text-sm font-medium hover:text-primary transition-colors"
+                className="text-left text-sm font-medium hover:text-primary transition-colors cursor-pointer"
               >
                 Community
-              </button>
-              <button
-                onClick={() => scrollToSection("download")}
-                className="text-left text-sm font-medium hover:text-primary transition-colors"
-              >
-                Download
               </button>
               <div className="flex flex-col gap-2 pt-2">
                 <Button 
                   variant="outline" 
                   size="sm" 
-                  className="border-border bg-transparent w-full justify-start"
+                  className="border-primary text-foreground hover:bg-primary/10 hover:text-foreground dark:hover:bg-primary/20 dark:hover:text-foreground bg-transparent w-full justify-start"
                   asChild
                 >
                   <a href={siteConfig.github.url} target="_blank" rel="noopener noreferrer">
@@ -146,7 +134,7 @@ export function Navbar() {
                     GitHub
                   </a>
                 </Button>
-                <Button size="sm" className="bg-primary hover:bg-primary/90 text-primary-foreground w-full">
+                <Button size="sm" className="bg-primary hover:bg-primary/80 hover:scale-102 hover:shadow-lg transition-all duration-100 text-primary-foreground cursor-pointer w-full">
                   <Download className="mr-2 h-4 w-4" />
                   Download
                 </Button>

@@ -42,9 +42,10 @@ export function DownloadSection() {
     <section id="download" className="py-24 px-4 bg-secondary/30">
       <div className="container mx-auto">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-balance">Download DashAI</h2>
+          <h2 className="text-3xl md:text-5xl font-bold mb-2 text-balance">Download DashAI</h2>
+          <span className="block text-base text-primary font-semibold mb-4">Beta Version</span>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            Available for all major platforms. Get started in minutes with our easy installation process.
+          This early version lets you explore DashAI’s main features. We appreciate your feedback to help us improve before the official release.
           </p>
         </div>
 

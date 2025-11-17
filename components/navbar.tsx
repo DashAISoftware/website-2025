@@ -61,6 +61,12 @@ export function Navbar() {
             >
               Community
             </button>
+            <button
+              onClick={() => scrollToSection("support")}
+              className="text-sm font-medium hover:text-primary transition-colors cursor-pointer"
+            >
+              Support
+            </button>
           </div>
 
           {/* Desktop CTA Buttons */}
@@ -109,6 +115,12 @@ export function Navbar() {
                 className="text-left text-sm font-medium hover:text-primary transition-colors cursor-pointer"
               >
                 Community
+              </button>
+              <button
+                onClick={() => scrollToSection("support")}
+                className="text-left text-sm font-medium hover:text-primary transition-colors cursor-pointer"
+              >
+                Support
               </button>
               <div className="flex flex-col gap-2 pt-2">
                 <Button 

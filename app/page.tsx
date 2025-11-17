@@ -4,6 +4,7 @@ import { HeroSection } from "@/components/hero-section"
 //import { ModulesSection } from "@/components/modules-section"
 import { ModulesCarousel } from "@/components/modules-carousel"
 import { DownloadSection } from "@/components/download-section"
+import { SupportedBySection } from "@/components/supported-by-section"
 import { CommunitySection } from "@/components/community-section"
 import { Footer } from "@/components/footer"
 
@@ -17,6 +18,7 @@ export default function Home() {
       {/* <FeaturesSection /> */}
       {/*<ModulesSection />*/}
       <CommunitySection />
+      <SupportedBySection />
       <Footer />
     </main>
   )

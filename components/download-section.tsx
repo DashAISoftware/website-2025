@@ -68,7 +68,7 @@ export function DownloadSection() {
                       </p>
                       <p className="text-xs text-muted-foreground font-mono">{download.format}</p>
                     </div>
-                    <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground" size="sm">
+                    <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer" size="sm">
                       <Download className="mr-2 h-4 w-4" />
                       Download
                     </Button>

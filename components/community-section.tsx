@@ -11,28 +11,28 @@ const communityLinks = [
     title: "GitHub",
     description: "Explore the source code",
     link: siteConfig.github.url,
-    stats: "2.5k stars",
+    // stats: "2.5k stars",
   },
   {
     icon: Package,
     title: "Plugin Hub",
     description: "Browse community plugins",
     link: siteConfig.resources.pluginHub,
-    stats: "100+ plugins",
+    // stats: "100+ plugins",
   },
   {
     icon: BookOpen,
     title: "Plugin Docs",
     description: "Learn to build plugins",
     link: siteConfig.docs.pluginDocs,
-    stats: "Complete guides",
+    // stats: "Complete guides",
   },
   {
     icon: Code2,
     title: "Contribute",
     description: "Build plugins or improve the core",
     link: siteConfig.github.contribute,
-    stats: "Open to all",
+    // stats: "Open to all",
   },
 ]
 

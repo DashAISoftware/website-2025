@@ -103,14 +103,14 @@ export function ModulesCarousel() {
   const currentModule = modules[currentIndex]
 
   return (
-    <section id="modules" className="py-20 bg-black">
+    <section id="features" className="py-20 bg-black">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold mb-4 text-white">
-            Explore the <span className="text-cyan-400">Modules</span>
+        <div className="text-center mb-16">
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-balance text-white">
+            Powerful <span className="text-primary">Features</span>
           </h2>
-          <p className="text-gray-400 max-w-2xl mx-auto text-lg">
-            Discover the powerful modules that make DashAI the ultimate platform for AI experimentation
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+            Discover the powerful features that make DashAI the ultimate platform for AI experimentation
           </p>
         </div>
 
@@ -132,9 +132,9 @@ export function ModulesCarousel() {
               <div className="p-6 md:p-12 flex flex-col md:h-[550px]">
                 {/* Fixed header section */}
                 <div className="flex-shrink-0">
-                  <div className="inline-block px-4 py-1 bg-cyan-400/10 border border-cyan-400/30 rounded-full text-cyan-400 text-sm font-medium mb-4 w-fit">
-                    Module {currentModule.id} of {modules.length}
-                  </div>
+                <div className="inline-block px-4 py-1 bg-cyan-400/10 border border-cyan-400/30 rounded-full text-cyan-400 text-sm font-medium mb-4 w-fit">
+                  Feature {currentModule.id} of {modules.length}
+                </div>
                   <h3 className="text-2xl md:text-4xl font-bold mb-4 text-white">{currentModule.title}</h3>
                 </div>
 

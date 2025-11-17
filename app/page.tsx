@@ -1,6 +1,6 @@
 import { Navbar } from "@/components/navbar"
 import { HeroSection } from "@/components/hero-section"
-import { FeaturesSection } from "@/components/features-section"
+// import { FeaturesSection } from "@/components/features-section"
 //import { ModulesSection } from "@/components/modules-section"
 import { ModulesCarousel } from "@/components/modules-carousel"
 import { DownloadSection } from "@/components/download-section"
@@ -14,7 +14,7 @@ export default function Home() {
       <HeroSection />
       <ModulesCarousel />
       <DownloadSection />
-      <FeaturesSection />
+      {/* <FeaturesSection /> */}
       {/*<ModulesSection />*/}
       <CommunitySection />
       <Footer />

@@ -44,22 +44,16 @@ export function Navbar() {
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center gap-8">
             <button
-              onClick={() => scrollToSection("modules")}
+              onClick={() => scrollToSection("features")}
               className="text-sm font-medium hover:text-primary transition-colors cursor-pointer"
             >
-              Modules
+              Features
             </button>
             <button
               onClick={() => scrollToSection("download")}
               className="text-sm font-medium hover:text-primary transition-colors cursor-pointer"
             >
               Download
-            </button>
-            <button
-              onClick={() => scrollToSection("features")}
-              className="text-sm font-medium hover:text-primary transition-colors cursor-pointer"
-            >
-              Features
             </button>
             <button
               onClick={() => scrollToSection("community")}
@@ -99,22 +93,16 @@ export function Navbar() {
           <div className="md:hidden py-4 border-t border-border">
             <div className="flex flex-col gap-4">
               <button
-                onClick={() => scrollToSection("modules")}
+                onClick={() => scrollToSection("features")}
                 className="text-left text-sm font-medium hover:text-primary transition-colors cursor-pointer"
               >
-                Modules
+                Features
               </button>
               <button
                 onClick={() => scrollToSection("download")}
                 className="text-left text-sm font-medium hover:text-primary transition-colors cursor-pointer"
               >
                 Download
-              </button>
-              <button
-                onClick={() => scrollToSection("features")}
-                className="text-left text-sm font-medium hover:text-primary transition-colors cursor-pointer"
-              >
-                Features
               </button>
               <button
                 onClick={() => scrollToSection("community")}

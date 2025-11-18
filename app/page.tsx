@@ -1,8 +1,7 @@
 import { Navbar } from "@/components/navbar"
 import { HeroSection } from "@/components/hero-section"
-// import { FeaturesSection } from "@/components/features-section"
-//import { ModulesSection } from "@/components/modules-section"
-import { ModulesCarousel } from "@/components/modules-carousel"
+import { FeaturesSection } from "@/components/features-section"
+//import { ModulesCarousel } from "@/components/modules-carousel"
 import { DownloadSection } from "@/components/download-section"
 import { SupportedBySection } from "@/components/supported-by-section"
 import { CommunitySection } from "@/components/community-section"
@@ -13,10 +12,8 @@ export default function Home() {
     <main className="min-h-screen">
       <Navbar />
       <HeroSection />
-      <ModulesCarousel />
+      <FeaturesSection />
       <DownloadSection />
-      {/* <FeaturesSection /> */}
-      {/*<ModulesSection />*/}
       <CommunitySection />
       <SupportedBySection />
       <Footer />

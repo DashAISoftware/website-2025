@@ -1,72 +1,135 @@
-import { Card, CardContent } from "@/components/ui/card"
-import { Layers, Zap, Eye, Users, Code2, Puzzle } from "lucide-react"
+"use client"
+
+import { useEffect, useRef, useState } from "react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 const features = [
   {
-    icon: Puzzle,
-    title: "Plugin System",
+    id: 1,
+    title: "Data Explorer",
     description:
-      "Extensible architecture that allows the community to create and share plugins, expanding platform capabilities.",
+      "Explore, clean, and prepare your data in an intuitive visual environment: perform dynamic, visual, and guided exploratory data analyses (EDA) directly within DashAI.",
+    image: "features/eda_module.png",
+    features: [
+      "Manage all your datasets in one place",
+      "Apply different conversions to your datasets easily",
+      "Generate customizable charts",
+    ],
   },
   {
-    icon: Layers,
-    title: "Modular Integration",
-    description: "Connect multiple AI models from different providers in a single unified platform.",
+    id: 2,
+    title: "ML Experimentation",
+    description:
+      "Set up and manage your ML experiments with an intuitive interface. Select models, configure its hyperparameters, and define evaluation metrics without writing a single line of code.",
+    image: "features/ml_experimentation.png",
+    features: ["Model selection by task", "Experiment tracking", "One-click experiment runs"],
   },
   {
-    icon: Zap,
-    title: "Rapid Experimentation",
-    description: "Test different configurations and parameters in real-time without writing code.",
+    id: 3,
+    title: "Results Visualization",
+    description:
+      "Compare model performance across multiple experiments. Interactive dashboards help you identify the best performing models and understand their behavior through comprehensive metrics and visualizations.",
+    image: "features/results.png",
+    features: ["Performance comparison", "Interactive dashboards", "Custom visualizations"],
   },
   {
-    icon: Eye,
-    title: "Advanced Visualization",
-    description: "Visualize results, metrics, and model comparisons in a clear and intuitive way.",
+    id: 4,
+    title: "Model Explanability",
+    description:
+      "Understand how your models make decisions. Generate feature importance plots, SHAP values, and interpretable visualizations that help you trust and debug your AI models.",
+    image: "features/explainability_module.png",
+    features: [
+      "Visual Explanations",
+      "Global y Local explicadores",
+      "Model inspection and analysis"
+    ],
   },
   {
-    icon: Users,
-    title: "For Everyone",
-    description: "Designed for both expert developers and users without technical experience.",
+    id: 5,
+    title: "Generative Module",
+    description:
+      "Experiment with generative AI models seamlessly. Generate text, images, and other content while visualizing the generation process and fine-tuning parameters in real-time.",
+    image: "features/generative_module.png",
+    features: ["Multi-modal generation", "Real-time preview", "Parameter control"],
   },
-  {
-    icon: Code2,
-    title: "Complete API",
-    description: "Access all functionalities through a documented and easy-to-use REST API.",
-  },
-  // {
-  //   icon: Users,
-  //   title: "Open Source",
-  //   description: "100% open code, auditable and extensible. Contribute plugins and core improvements.",
-  // },
 ]
 
 export function FeaturesSection() {
+  const [visibleFeatures, setVisibleFeatures] = useState<Set<number>>(new Set())
+  const featureRefs = useRef<(HTMLDivElement | null)[]>([])
+
+  useEffect(() => {
+    const observers = featureRefs.current.map((ref, index) => {
+      if (!ref) return null
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              setVisibleFeatures((prev) => new Set(prev).add(index))
+            }
+          })
+        },
+        { threshold: 0.2 }
+      )
+
+      observer.observe(ref)
+      return observer
+    })
+
+    return () => {
+      observers.forEach((observer) => observer?.disconnect())
+    }
+  }, [])
+
   return (
-    <section id="features" className="py-24 px-4 relative">
-      <div className="container mx-auto">
+    <section id="features" className="py-20 bg-black">
+      <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-balance">{"Democratizing access to AI"}</h2>
+          <h2 className="text-3xl md:text-5xl font-bold mb-4 text-balance text-white">
+            Powerful <span className="text-primary">Features</span>
+          </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-            {"A complete platform that eliminates barriers to entry into the world of machine learning"}
+            Discover the powerful features that make DashAI the ultimate platform for AI experimentation
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="space-y-32">
           {features.map((feature, index) => {
-            const Icon = feature.icon
+            const isEven = index % 2 === 0
+            const isVisible = visibleFeatures.has(index)
+
             return (
-              <Card
+              <div
                 key={index}
-                className="bg-card border-border hover:border-primary/50 transition-all duration-300 group"
+                ref={(el) => {
+                  featureRefs.current[index] = el
+                }}
+                className={`flex flex-col ${
+                  isEven ? "lg:flex-row" : "lg:flex-row-reverse"
+                } gap-12 items-center transition-all duration-1000 ${
+                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-12"
+                }`}
               >
-                <CardContent className="p-6">
-                  <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors">
-                    <Icon className="h-6 w-6 text-primary" />
+                <div className="flex-1 space-y-4">
+                  <h3 className="text-3xl md:text-4xl font-bold">{feature.title}</h3>
+                  <p className="text-lg text-muted-foreground leading-relaxed">
+                    {feature.description}
+                  </p>
+                </div>
+
+                <div className="flex-1 relative">
+                  <div className="relative rounded-xl overflow-hidden border border-border shadow-2xl">
+                    <img
+                      src={feature.image || "/placeholder.svg"}
+                      alt={feature.title}
+                      className="w-full h-auto"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-background/20 to-transparent pointer-events-none" />
                   </div>
-                  <h3 className="text-xl font-semibold mb-2">{feature.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
-                </CardContent>
-              </Card>
+                </div>
+              </div>
             )
           })}
         </div>

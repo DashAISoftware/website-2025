@@ -5,6 +5,7 @@ import { FeaturesSection } from "@/components/features-section"
 import { DownloadSection } from "@/components/download-section"
 import { SupportedBySection } from "@/components/supported-by-section"
 import { CommunitySection } from "@/components/community-section"
+import { ContactSection } from "@/components/contact-section"
 import { Footer } from "@/components/footer"
 
 export default function Home() {
@@ -16,6 +17,7 @@ export default function Home() {
       <DownloadSection />
       <CommunitySection />
       <SupportedBySection />
+      <ContactSection />
       <Footer />
     </main>
   )

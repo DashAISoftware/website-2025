@@ -13,24 +13,24 @@ const communityLinks = [
     link: siteConfig.github.url,
     // stats: "2.5k stars",
   },
-  {
-    icon: Package,
-    title: "Plugin Hub",
-    description: "Browse community plugins",
-    link: siteConfig.resources.pluginHub,
-    // stats: "100+ plugins",
-  },
+  // {
+  //   icon: Package,
+  //   title: "Plugin Hub",
+  //   description: "Browse community plugins",
+  //   link: siteConfig.resources.pluginHub,
+  //   // stats: "100+ plugins",
+  // },
   {
     icon: BookOpen,
-    title: "Plugin Docs",
-    description: "Learn to build plugins",
-    link: siteConfig.docs.pluginDocs,
+    title: "Docs",
+    description: "Visit the technical documentation",
+    link: siteConfig.docs.url,
     // stats: "Complete guides",
   },
   {
     icon: Code2,
     title: "Contribute",
-    description: "Build plugins or improve the core",
+    description: "Improve the project",
     link: siteConfig.github.contribute,
     // stats: "Open to all",
   },
@@ -51,7 +51,7 @@ export function CommunitySection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-3 gap-6 mb-12">
           {communityLinks.map((item, index) => {
             const Icon = item.icon
             return (

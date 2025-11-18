@@ -82,7 +82,11 @@ export function Navbar() {
                 GitHub
               </a>
             </Button>
-            <Button size="sm" className="bg-primary hover:bg-primary/80 hover:scale-102 hover:shadow-lg transition-all duration-100 text-primary-foreground cursor-pointer">
+            <Button
+              size="sm"
+              className="bg-primary hover:bg-primary/80 hover:scale-102 hover:shadow-lg transition-all duration-100 text-primary-foreground cursor-pointer"
+              onClick={() => scrollToSection("download")}
+            >
               <Download className="mr-2 h-4 w-4" />
               Download
             </Button>
@@ -133,10 +137,6 @@ export function Navbar() {
                     <Github className="mr-2 h-4 w-4" />
                     GitHub
                   </a>
-                </Button>
-                <Button size="sm" className="bg-primary hover:bg-primary/80 hover:scale-102 hover:shadow-lg transition-all duration-100 text-primary-foreground cursor-pointer w-full">
-                  <Download className="mr-2 h-4 w-4" />
-                  Download
                 </Button>
               </div>
             </div>

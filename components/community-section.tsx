@@ -42,7 +42,7 @@ export function CommunitySection() {
       <div className="container mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-5xl font-bold mb-4 text-balance">
-            {"Built by the community, extended by you"}
+            {"Built and extended by the community"}
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
             {
@@ -73,7 +73,7 @@ export function CommunitySection() {
           })}
         </div>
 
-        <Card className="bg-gradient-to-r from-primary/10 via-accent/10 to-primary/10 border-primary/20">
+        {/* <Card className="bg-gradient-to-r from-primary/10 via-accent/10 to-primary/10 border-primary/20">
           <CardContent className="p-8 md:p-12 text-center">
             <h3 className="text-2xl md:text-3xl font-bold mb-4 text-balance">{"Ready to build your first plugin?"}</h3>
             <p className="text-muted-foreground mb-6 max-w-2xl mx-auto leading-relaxed">
@@ -103,7 +103,7 @@ export function CommunitySection() {
               </Button>
             </div>
           </CardContent>
-        </Card>
+        </Card> */}
       </div>
     </section>
   )

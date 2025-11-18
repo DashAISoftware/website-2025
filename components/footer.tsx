@@ -20,11 +20,11 @@ export function Footer() {
                   {"Features"}
                 </a>
               </li>
-              <li>
+              {/* <li>
                 <a href="#modules" className="hover:text-primary transition-colors">
                   {"Modules"}
                 </a>
-              </li>
+              </li> */}
               {/* <li>
                 <a href={siteConfig.resources.roadmap} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
                   {"Roadmap"}
@@ -45,21 +45,21 @@ export function Footer() {
                   {"Documentation"}
                 </a>
               </li>
-              <li>
+              {/* <li>
                 <a href={siteConfig.docs.tutorials} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
                   {"Tutorials"}
                 </a>
-              </li>
+              </li> */}
               {/* <li>
                 <a href={siteConfig.docs.apiReference} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
                   {"API Reference"}
                 </a>
               </li> */}
-              <li>
+              {/* <li>
                 <a href={siteConfig.docs.examples} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
                   {"Examples"}
                 </a>
-              </li>
+              </li> */}
             </ul>
           </div>
           <div>

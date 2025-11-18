@@ -6,26 +6,26 @@ const downloads = [
   {
     icon: Package,
     platform: "macOS Intel processors",
-    version: "v1.2.0",
-    size: "85 MB",
-    format: ".dmg",
-    link: "#",
+    version: "v0.1.15",
+    size: "487 MB",
+    format: "binary",
+    link: "https://dashai.nyc3.cdn.digitaloceanspaces.com/executables/DashAI-launcher-cpu-x86_64",
   },
   {
     icon: Package,
     platform: "macOS ARM processors",
-    version: "v1.2.0",
-    size: "78 MB",
-    format: ".dmg",
-    link: "#",
+    version: "v0.1.15",
+    size: "381 MB",
+    format: "binary",
+    link: "https://dashai.nyc3.cdn.digitaloceanspaces.com/executables/DashAI-launcher-cpu-arm64",
   },
   {
     icon: Package,
     platform: "Windows",
-    version: "v1.2.0",
-    size: "92 MB",
+    version: "v0.1.15",
+    size: "434 MB",
     format: ".exe",
-    link: "#",
+    link: "https://dashai.nyc3.cdn.digitaloceanspaces.com/executables/DashAI-launcher-cpu.exe",
   },
   // {
   //   icon: Package,
@@ -69,9 +69,15 @@ export function DownloadSection() {
                       </p>
                       <p className="text-xs text-muted-foreground font-mono">{download.format}</p>
                     </div>
-                    <Button className="w-full bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer" size="sm">
-                      <Download className="mr-2 h-4 w-4" />
-                      Download
+                    <Button 
+                      className="w-full bg-primary hover:bg-primary/90 text-primary-foreground cursor-pointer" 
+                      size="sm"
+                      asChild
+                    >
+                      <a href={download.link} download>
+                        <Download className="mr-2 h-4 w-4" />
+                        Download
+                      </a>
                     </Button>
                   </CardContent>
                 </Card>
